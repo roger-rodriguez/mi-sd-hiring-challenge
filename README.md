@@ -10,11 +10,11 @@ In this code challenge, you will be in charge of creating a view that renders th
 
 Requirements for the challenge:
 
-1. Create a project that consume the **geolocation endpoint**.
-1. Use the data from the geolocation endpoint to make a second call to the **forecast endpoint**.
-1. Use the data from both endpoints to generate the creative found [here.](/img/creative_mock_up.gif).  Don't stray from this creative!
+1. Create a project that utilize the **geolocation function**.
+1. Use the data from the geolocation json to make a second call to the **forecast endpoint**.
+1. Use the data from both data sets to generate the creative found [here.](/img/creative_mock_up.gif). Don't stray from this creative!
 1. Your code should be as maintainable and extensible as possible.
-1. Do not include additional libraries or packages.  The work our team does utilizes mostly vanilla JavaScript.
+1. Do not include additional libraries or packages. The work our team does utilizes mostly vanilla JavaScript.
 1. Please timebox this exercise to 2 hours.
 
 ## Get Started
@@ -22,13 +22,13 @@ Requirements for the challenge:
 - Run `npm run start` to start your local dev environment
 - Run `npm run pack` to package your code and send to us
 
-## Geolocation endpoint
+## Geolocation function
 
 ```sh
-https://se-weather-api.herokuapp.com/api/v1/geo
+getLocationData
 ```
 
-This is the endpoint for retrieving the geo data associated with a given zip code. This endpoint should be called with `GET` and accepts a single query string parameter (`zip_code`).
+This is the function for retrieving the geo data associated with a given zip code. This function only allows for certain zip codes so be sure to use those in your testing.
 
 Example:
 

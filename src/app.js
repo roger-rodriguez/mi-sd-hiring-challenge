@@ -1,3 +1,3 @@
-import { convertDate } from "./utils";
+import { convertDate } from './utils';
 
-console.log("hello world");
+console.log('hello world');
