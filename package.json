@@ -8,7 +8,9 @@
     "build": "parcel build index.html",
     "pack": "npm pack"
   },
-  "dependencies": {},
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  },
   "devDependencies": {
     "@babel/core": "7.14.0",
     "@babel/preset-env": "7.14.0",
