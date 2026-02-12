@@ -1,0 +1,87 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: #333;
+  margin: 0;
+  padding: 2rem;
+}
+#app {
+  max-width: 800px;
+  margin: 0 auto;
+}
+#header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+#header h1 {
+  font-size: 1.25rem;
+  font-weight: normal;
+  color: #555;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+#header .accent {
+  flex: 0 0 24px;
+  height: 4px;
+  background: #f5c518;
+}
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.day-card {
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+  min-width: 0;
+}
+.day-header {
+  background: #5ba3c6;
+  color: #fff;
+  padding: 0.5rem 0.75rem;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+.day-body {
+  padding: 1rem;
+}
+.day-condition {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.day-condition img {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+.day-condition span {
+  font-size: 0.9rem;
+  color: #333;
+}
+.day-temp {
+  font-size: 1rem;
+  color: #333;
+}
+.day-temp .high {
+  font-weight: bold;
+}
+.day-temp .low {
+  font-weight: normal;
+}
+.day-condition-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+#content.loading {
+  color: #888;
+  padding: 2rem;
+}
+#content.error {
+  color: #c00;
+  padding: 1rem;
+}
