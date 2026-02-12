@@ -1,17 +1,19 @@
 <!doctype html>
-<html lang="">
+<html lang="en">
   <head>
-    <title>Movable Ink</title>
+    <title>Movable Ink - Weather Forecast</title>
     <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
   </head>
 
   <body>
     <div id="app">
       <div id="header">
-        <h1>WEATHER FORECAST FOR WASHINGTON DC</h1>
+        <h1 id="header-title">WEATHER FORECAST FOR</h1>
+        <span class="accent"></span>
       </div>
-      <div id="content"></div>
+      <div id="content" class="loading">Loading forecast…</div>
     </div>
+    <script src="src/app.js"></script>
   </body>
-  <script src="src/app.js"></script>
 </html>

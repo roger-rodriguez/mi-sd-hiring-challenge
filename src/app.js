@@ -1,26 +1,51 @@
 import { getForecastForZip } from "./api";
+import { formatDayLabel, getIconPath, formatLocation } from "./utils";
 
 const DEFAULT_ZIP = "90210";
 
+function renderForecastCards(days) {
+  return days
+    .map(
+      (day) => `
+    <div class="day-card">
+      <div class="day-header">${formatDayLabel(day.time)}</div>
+      <div class="day-body">
+        <div class="day-condition">
+          <img class="day-condition-icon" src="${getIconPath(day.icon)}" alt="${day.icon}" />
+          <span>${day.summary}</span>
+        </div>
+        <div class="day-temp">
+          <span class="high">${Math.round(day.temperatureHigh)}°</span>
+          <span> / </span>
+          <span class="low">${Math.round(day.temperatureLow)}° F</span>
+        </div>
+      </div>
+    </div>
+  `,
+    )
+    .join("");
+}
+
 getForecastForZip(DEFAULT_ZIP)
   .then(({ geo, forecast }) => {
-    console.log("Geo response:", geo);
-    console.log("Forecast response:", forecast);
+    const headerTitle = document.getElementById("header-title");
+    headerTitle.textContent = "WEATHER FORECAST FOR " + formatLocation(geo);
 
-    const app = document.getElementById("app");
     const content = document.getElementById("content");
-    content.innerHTML = `
-      <pre style="background:#f5f5f5; padding:1rem; overflow:auto; font-size:12px;">
-<strong>Geo response:</strong>
-${JSON.stringify(geo, null, 2)}
+    const days = forecast.daily?.data?.slice(0, 3) || [];
 
-<strong>Forecast response:</strong>
-${JSON.stringify(forecast, null, 2)}
-      </pre>
-    `;
+    if (days.length === 0) {
+      content.className = "error";
+      content.innerHTML = "<p>No forecast data available.</p>";
+      return;
+    }
+
+    content.className = "";
+    content.innerHTML = `<div class="forecast-grid">${renderForecastCards(days)}</div>`;
   })
   .catch((err) => {
     console.error(err);
     const content = document.getElementById("content");
-    content.innerHTML = `<p style="color:red;">Error: ${err.message}</p>`;
+    content.className = "error";
+    content.innerHTML = `<p>Error: ${err.message}</p>`;
   });
